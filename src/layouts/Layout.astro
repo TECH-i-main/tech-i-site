@@ -4,7 +4,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "小型IT開発、HP制作、自動化スクリプト" } =
+const { title, description = "合同会社TECH-i。Webシステム開発、ITコンサルティング、HP制作で、貴社のビジネスをテクノロジーで支援します。大企業での開発経験を活かした高品質なサービスを提供。" } =
   Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -18,16 +18,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="IT開発, HP制作, 自動化スクリプト, 大阪, フリーランス"
+      content="TECH-i, 合同会社TECH-i, Webシステム開発, ITコンサルティング, Web制作, DX支援, 大阪"
     />
     <meta name="author" content="合同会社 TECH-i" />
-    <meta property="og:title" content="TECH-i | 小型IT開発" />
+    <meta property="og:title" content={title} />
     <meta
       property="og:description"
-      content="中小・個人向け、10万円以内の即戦力IT機能追加。大企業開発経験を活かして、高速納品。"
+      content={description}
     />
-    <meta property="og:image" content="/assets/images/og-image.svg" />
-    <meta property="og:url" content="https://tech-i.github.io" />
+    <meta property="og:image" content={new URL("/assets/images/og-image.svg", Astro.site).toString()} />
+    <meta property="og:url" content={canonicalURL} />
     <link rel="canonical" href={canonicalURL} />
     <title>{title}</title>
 
@@ -56,11 +56,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "合同会社 TECH-i",
-        "image": "assets/images/icon.svg",
+        "url": "https://tech-i.net",
+        "logo": "https://tech-i.net/assets/images/logo_main.svg",
+        "image": "https://tech-i.net/assets/images/icon.svg",
         "description": "テクノロジーを、貴社の「右腕」に。Webシステム・アプリ開発、ITコンサルティング、モダンWeb制作、DX支援",
         "address": {
           "@type": "PostalAddress",
-          "addressRegion": "大阪"
+          "addressRegion": "大阪府"
         },
         "contactPoint": {
           "@type": "ContactPoint",

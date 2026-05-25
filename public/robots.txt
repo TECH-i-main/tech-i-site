@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tech-i.github.io/sitemap-index.xml
+Sitemap: https://tech-i.net/sitemap-index.xml

@@ -5,6 +5,6 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://tech-i.github.io",
+  site: "https://tech-i.net",
   integrations: [react(), tailwind(), sitemap()],
 });
