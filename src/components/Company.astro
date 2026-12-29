@@ -2,69 +2,69 @@
 import FadeIn from "./FadeIn.astro";
 ---
 
-<section id="company" class="relative py-24 px-4 sm:px-6 lg:px-8">
+<section id="company" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-4xl mx-auto">
-    <FadeIn class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
-        会社概要<span class="text-coral-500">.</span>
+    <FadeIn class="text-center mb-14 sm:mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold font-plus-jakarta mb-4">
+        会社概要<span class="text-coral-400" aria-hidden="true">.</span>
       </h2>
-      <p class="text-gray-400">
+      <p class="text-gray-300 text-base sm:text-lg">
         確かな技術力と柔軟な対応力で、貴社のビジネスをテクノロジーで支えます。
       </p>
     </FadeIn>
 
-    <FadeIn delay={0.2} direction="up">
+    <FadeIn delay={0.15} direction="up">
       <div
-        class="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden backdrop-blur-sm"
+        class="bg-gray-900/60 border border-gray-800 rounded-2xl overflow-hidden backdrop-blur-sm"
       >
         <dl class="divide-y divide-gray-800">
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">会社名</dt>
+            <dt class="text-sm font-medium text-gray-300">会社名</dt>
             <dd
-              class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2 font-semibold"
+              class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2 font-semibold"
             >
               合同会社 <ruby
-                >TECH-i<rt class="text-[10px] text-gray-400">テックアイ</rt
+                >TECH-i<rt class="text-[11px] text-gray-300">テックアイ</rt
                 ></ruby
-              > （TECH-i LLC.）
+              >（TECH-i LLC.）
             </dd>
           </div>
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">代表者</dt>
-            <dd class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-300">代表者</dt>
+            <dd class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2">
               竹内 諒多
             </dd>
           </div>
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">所在地</dt>
-            <dd class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2">
-              神奈川県横浜市<br /><span class="text-gray-500 text-xs"
+            <dt class="text-sm font-medium text-gray-300">所在地</dt>
+            <dd class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2">
+              神奈川県横浜市<br /><span class="text-gray-400 text-xs"
                 >※詳細はお取引開始時に開示いたします</span
               >
             </dd>
           </div>
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">設立</dt>
-            <dd class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-300">設立</dt>
+            <dd class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2">
               2025年 11月
             </dd>
           </div>
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">事業内容</dt>
+            <dt class="text-sm font-medium text-gray-300">事業内容</dt>
             <dd
-              class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2 leading-relaxed"
+              class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2 leading-relaxed"
             >
-              <ul class="list-disc list-inside space-y-1 text-gray-300">
+              <ul class="list-disc list-inside space-y-1.5 text-gray-200">
                 <li>Webシステム・アプリケーションの企画・開発・保守</li>
                 <li>
                   ITコンサルティングおよびプロジェクトマネジメント（PMO）支援
@@ -75,13 +75,13 @@ import FadeIn from "./FadeIn.astro";
             </dd>
           </div>
           <div
-            class="px-6 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
+            class="px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-8 hover:bg-gray-800/30 transition-colors"
           >
-            <dt class="text-sm font-medium text-gray-400">お問い合わせ</dt>
-            <dd class="mt-1 text-sm text-white sm:mt-0 sm:col-span-2">
+            <dt class="text-sm font-medium text-gray-300">お問い合わせ</dt>
+            <dd class="mt-1 text-sm sm:text-base text-white sm:mt-0 sm:col-span-2">
               <a
                 href="mailto:r.takeuchi@tech-i.net"
-                class="text-coral-400 hover:text-coral-300 transition-colors"
+                class="inline-flex items-center min-h-10 text-coral-300 hover:text-coral-200 underline underline-offset-4 transition-colors"
                 >r.takeuchi@tech-i.net</a
               >
             </dd>
@@ -90,21 +90,18 @@ import FadeIn from "./FadeIn.astro";
       </div>
     </FadeIn>
 
-    <FadeIn
-      delay={0.4}
-      direction="up"
-      class="mt-12 text-center"
-    >
+    <FadeIn delay={0.3} direction="up" class="mt-12 text-center">
       <a
         href="#contact"
-        class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white hover:text-white bg-coral-600 border border-transparent rounded-lg hover:bg-coral-700 transition-all duration-300 shadow-lg hover:shadow-coral-500/50 hover:-translate-y-1"
+        class="inline-flex items-center justify-center min-h-12 px-8 py-3.5 text-base font-semibold text-white bg-coral-700 hover:bg-coral-600 rounded-lg transition-colors duration-200 shadow-lg shadow-coral-950/50"
       >
-        お仕事のご相談・お見積りはこちら
+        <span>お仕事のご相談・お見積りはこちら</span>
         <svg
-          class="w-5 h-5 ml-2 -mr-1"
+          class="w-5 h-5 ml-2 -mr-1 shrink-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             stroke-linecap="round"

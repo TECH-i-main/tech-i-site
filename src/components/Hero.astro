@@ -1,95 +1,147 @@
 ---
-
+const coreDomains = [
+  "Webシステム開発",
+  "ITコンサル・PMO",
+  "モダンWeb制作",
+  "業務自動化・DX",
+];
 ---
 
 <section
   id="home"
-  class="relative min-h-screen pt-20 flex items-center justify-center overflow-hidden"
+  class="relative min-h-svh pt-24 pb-16 sm:pt-28 sm:pb-20 flex flex-col items-center justify-center overflow-hidden"
 >
   <div
-    class="absolute inset-0 bg-gradient-to-br from-coral-600 via-coral-500 to-coral-700 opacity-20"
+    class="absolute inset-0 bg-gradient-to-br from-coral-600 via-coral-500 to-coral-700 opacity-15 pointer-events-none"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,39,15,0.22)_0%,transparent_70%)]"
+    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,39,15,0.24)_0%,transparent_70%)] pointer-events-none"
+    aria-hidden="true"
   >
   </div>
 
-  <!-- Performance Optimization: Hide heavy CSS blobs on mobile -->
+  <!-- パフォーマンス配慮: デスクトップ幅のみ背景グロウを表示 -->
   <div
-    class="hidden md:block absolute top-20 left-10 w-72 h-72 bg-coral-500 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob"
+    class="hidden md:block absolute top-20 left-10 w-72 h-72 bg-coral-500 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob pointer-events-none"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="hidden md:block absolute top-40 right-10 w-72 h-72 bg-coral-400 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob animation-delay-2000"
+    class="hidden md:block absolute top-40 right-10 w-72 h-72 bg-coral-400 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob animation-delay-2000 pointer-events-none"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="hidden md:block absolute -bottom-8 left-1/2 w-72 h-72 bg-coral-600 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob animation-delay-4000"
+    class="hidden md:block absolute -bottom-8 left-1/2 w-72 h-72 bg-coral-600 rounded-full mix-blend-multiply blur-3xl opacity-10 animate-blob animation-delay-4000 pointer-events-none"
+    aria-hidden="true"
   >
   </div>
 
-  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="mb-8 animate-fade-in" style="animation-duration: 0.5s;">
+  <div
+    class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+  >
+    <div class="mb-6 animate-fade-in" style="animation-duration: 0.5s;">
       <img
         src="/assets/images/logo_v.svg"
         alt="合同会社 TECH-i"
-        class="h-24 w-auto mx-auto drop-shadow-2xl"
+        class="h-20 sm:h-24 w-auto mx-auto drop-shadow-2xl"
         fetchpriority="high"
         width="106"
         height="96"
       />
     </div>
 
+    <!-- 提供領域が一目で伝わるドメインタグ -->
+    <ul
+      aria-label="主な提供領域"
+      class="flex flex-wrap items-center justify-center gap-2 mb-6 animate-fade-in"
+      style="animation-duration: 0.5s; animation-delay: 0.05s;"
+    >
+      {
+        coreDomains.map((domain) => (
+          <li class="px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-coral-950/75 text-coral-200 border border-coral-500/35">
+            {domain}
+          </li>
+        ))
+      }
+    </ul>
+
     <h1
-      class="text-5xl sm:text-6xl lg:text-7xl font-black font-plus-jakarta leading-tight mb-6 text-white drop-shadow-2xl animate-fade-in"
+      class="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-plus-jakarta leading-tight mb-6 text-white drop-shadow-2xl animate-fade-in"
       style="animation-duration: 0.5s; animation-delay: 0.1s;"
     >
       テクノロジーを、<br /><span
-        class="bg-gradient-to-r from-coral-400 to-coral-600 bg-clip-text text-transparent"
+        class="bg-gradient-to-r from-coral-300 via-coral-400 to-coral-500 bg-clip-text text-transparent"
         >貴社の「右腕」に。</span
       >
     </h1>
 
     <p
-      class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in"
+      class="text-base sm:text-xl text-gray-200 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in"
       style="animation-duration: 0.5s; animation-delay: 0.2s;"
     >
-      単なる開発業者ではなく、ビジネスを前進させる技術パートナーとして。<br />
-      大規模システム開発で培った圧倒的な技術力を、スピーディかつ柔軟に提供します。
+      単なる開発業者ではなく、ビジネスを前進させる技術パートナーとして。<br
+        class="hidden sm:block"
+      />
+      大規模システム開発で培った確かな技術力を、スピーディかつ柔軟に提供します。
     </p>
 
     <div
-      class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in"
+      class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-md sm:max-w-none mx-auto animate-fade-in"
       style="animation-duration: 0.5s; animation-delay: 0.3s;"
     >
       <a
         href="#contact"
-        class="group relative px-8 py-4 bg-coral-600 text-white hover:text-white font-semibold rounded-lg hover:bg-coral-700 transition-all duration-300 shadow-lg hover:shadow-coral-500/50 overflow-hidden"
+        class="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3.5 bg-coral-700 hover:bg-coral-600 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg shadow-coral-950/50"
       >
-        <span class="relative z-10">問い合わせ</span>
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-coral-500 to-coral-700 opacity-0 group-hover:opacity-100 transition-opacity"
+        <span>お問い合わせ・ご相談</span>
+        <svg
+          class="w-4 h-4 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
         >
-        </div>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
       </a>
       <a
         href="#services"
-        class="px-8 py-4 border-2 border-coral-500 text-white hover:text-white font-semibold rounded-lg hover:bg-coral-500/10 transition-all duration-300"
+        class="inline-flex items-center justify-center min-h-12 px-8 py-3.5 border-2 border-coral-400/80 text-white font-semibold rounded-lg hover:bg-coral-500/15 transition-colors duration-200"
       >
-        サービス一覧
+        サービス一覧を見る
       </a>
+    </div>
+
+    <div
+      class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-300 animate-fade-in"
+      style="animation-duration: 0.5s; animation-delay: 0.4s;"
+    >
+      <span>要件定義〜設計・運用まで一貫対応</span>
+      <span class="hidden sm:inline text-gray-600" aria-hidden="true">|</span>
+      <span>Java / Python / AWS / React</span>
+      <span class="hidden sm:inline text-gray-600" aria-hidden="true">|</span>
+      <span>合同会社 TECH-i（神奈川県横浜市）</span>
     </div>
   </div>
 
-  <div
-    class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+  <a
+    href="#about"
+    aria-label="代表プロフィールへスクロール"
+    class="relative z-10 mt-10 sm:mt-14 inline-flex items-center justify-center w-11 h-11 rounded-full text-coral-300 hover:text-white hover:bg-white/5 transition-colors motion-safe:animate-bounce"
   >
     <svg
-      class="w-6 h-6 text-coral-400"
+      class="w-6 h-6"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
+      aria-hidden="true"
     >
       <path
         stroke-linecap="round"
@@ -97,5 +149,5 @@
         stroke-width="2"
         d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
     </svg>
-  </div>
+  </a>
 </section>

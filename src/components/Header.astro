@@ -1,19 +1,18 @@
 ---
 const navItems = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#company", label: "Company" },
-  { href: "#contact", label: "Contact" },
+  { href: "#home", id: "home", label: "Home" },
+  { href: "#about", id: "about", label: "About" },
+  { href: "#services", id: "services", label: "Services" },
+  { href: "#company", id: "company", label: "Company" },
 ];
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800"
+  class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800/90"
 >
   <nav
     aria-label="メインナビゲーション"
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between"
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4"
   >
     <div class="shrink-0">
       <a
@@ -26,25 +25,34 @@ const navItems = [
           alt="TECH-i"
           width="103"
           height="40"
-          class="h-10 w-auto"
+          class="h-9 sm:h-10 w-auto"
         />
       </a>
     </div>
 
-    <ul class="hidden md:flex items-center gap-8">
-      {
-        navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="text-gray-300 hover:text-coral-400 transition-colors text-sm font-medium py-2"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="hidden md:flex items-center gap-8">
+      <ul class="flex items-center gap-7">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-section={item.id}
+                class="relative py-2 text-sm font-medium text-gray-300 hover:text-coral-300 transition-colors aria-[current=location]:text-white after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-coral-400 after:scale-x-0 after:transition-transform aria-[current=location]:after:scale-x-100"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-lg bg-coral-700 hover:bg-coral-600 text-white text-sm font-semibold transition-colors shadow-md shadow-coral-950/40"
+      >
+        お問い合わせ
+      </a>
+    </div>
 
     <button
       id="mobile-menu-toggle"
@@ -90,21 +98,33 @@ const navItems = [
     class="md:hidden border-t border-gray-800 bg-black/95 backdrop-blur-md"
     hidden
   >
-    <ul class="px-4 py-3 space-y-1">
-      {
-        navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              data-mobile-nav-link
-              class="flex items-center min-h-11 px-3 rounded-lg text-gray-200 hover:text-coral-400 hover:bg-gray-900 transition-colors text-base font-medium"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="px-4 py-4 space-y-2">
+      <ul class="space-y-1">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                data-nav-section={item.id}
+                class="flex items-center min-h-11 px-3 rounded-lg text-gray-200 hover:text-coral-300 hover:bg-gray-900 transition-colors text-base font-medium aria-[current=location]:bg-gray-900 aria-[current=location]:text-white aria-[current=location]:border-l-2 aria-[current=location]:border-coral-400"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="pt-2 border-t border-gray-800">
+        <a
+          href="#contact"
+          data-mobile-nav-link
+          class="flex items-center justify-center min-h-12 w-full rounded-lg bg-coral-700 hover:bg-coral-600 text-white text-base font-semibold transition-colors"
+        >
+          お問い合わせ・ご相談
+        </a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -144,4 +164,37 @@ const navItems = [
       toggleBtn.focus();
     }
   });
+
+  // 現在表示中のセクションをナビゲーション上で明示（色＋下線/ボーダー）
+  const navLinks =
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]");
+  const sections = document.querySelectorAll<HTMLElement>("main section[id]");
+
+  if (navLinks.length > 0 && sections.length > 0 && "IntersectionObserver" in window) {
+    const updateActiveNav = (activeId: string) => {
+      navLinks.forEach((link) => {
+        if (link.dataset.navSection === activeId) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            updateActiveNav(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: "-40% 0px -50% 0px",
+        threshold: 0,
+      },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
 </script>

@@ -1,14 +1,28 @@
 ---
 import FadeIn from "./FadeIn.astro";
+
+const skills = [
+  { name: "Java / Spring", icon: "java/java-original.svg" },
+  { name: "Python", icon: "python/python-original.svg" },
+  {
+    name: "AWS",
+    icon: "amazonwebservices/amazonwebservices-original-wordmark.svg",
+  },
+  { name: "React", icon: "react/react-original.svg" },
+  { name: "TypeScript", icon: "typescript/typescript-original.svg" },
+  { name: "Docker", icon: "docker/docker-original.svg" },
+  { name: "Oracle / SQL", icon: "oracle/oracle-original.svg" },
+  { name: "Git / CI/CD", icon: "git/git-original.svg" },
+];
 ---
 
-<section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8">
+<section id="about" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-6xl mx-auto">
-    <FadeIn class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
-        代表プロフィール<span class="text-coral-500">.</span>
+    <FadeIn class="text-center mb-14 sm:mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold font-plus-jakarta mb-4">
+        代表プロフィール<span class="text-coral-400" aria-hidden="true">.</span>
       </h2>
-      <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+      <p class="text-gray-300 max-w-2xl mx-auto text-base sm:text-lg">
         大規模システムからベンチャーのスピード開発まで。<br
           class="hidden sm:block"
         />
@@ -16,28 +30,29 @@ import FadeIn from "./FadeIn.astro";
       </p>
     </FadeIn>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- Left: Profile & Message -->
       <div class="lg:col-span-7 space-y-8">
-        <FadeIn delay={0.2} direction="left">
+        <FadeIn delay={0.15} direction="left">
           <div
-            class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-colors"
+            class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-6 sm:p-8 hover:border-gray-700 transition-colors"
           >
-            <div class="flex items-center space-x-4 mb-6">
+            <div class="flex items-center gap-4 mb-6">
               <div
-                class="w-16 h-16 bg-coral-600/20 text-coral-500 rounded-full flex items-center justify-center font-bold text-2xl border border-coral-500/30"
+                aria-hidden="true"
+                class="w-16 h-16 shrink-0 bg-coral-600/20 text-coral-300 rounded-full flex items-center justify-center font-bold text-2xl border border-coral-500/35"
               >
                 T
               </div>
               <div>
                 <h3 class="text-2xl font-bold text-white">竹内 諒多</h3>
-                <p class="text-gray-400 text-sm">
+                <p class="text-gray-300 text-sm">
                   合同会社 TECH-i 代表社員 / シニアソフトウェアエンジニア
                 </p>
               </div>
             </div>
 
-            <div class="space-y-4 text-gray-300 leading-relaxed">
+            <div class="space-y-4 text-gray-200 leading-relaxed">
               <p>
                 ITメガベンチャー企業でのWebマーケティング業務を経て、エンジニアへと転身。
               </p>
@@ -48,10 +63,11 @@ import FadeIn from "./FadeIn.astro";
                 並行して、2025年11月に「合同会社TECH-i」を設立。法人としての受託開発事業も既に稼働しており、中小企業様・個人事業主様向けのシステム開発やDX支援を複数進行中です。
               </p>
               <div
-                class="bg-coral-500/10 border-l-4 border-coral-500 p-4 rounded-r-lg mt-6"
+                class="bg-coral-950/50 border-l-4 border-coral-400 p-4 rounded-r-lg mt-6"
               >
-                <p class="text-sm text-coral-100">
-                  <strong>※稼働状況について：</strong> 現在も日中は大手企業様のミッションクリティカルな開発案件に最前線で参画しているため、平日の日中帯は即時のご返信が難しい場合がございます。その分、最新の実務知見をダイレクトに還元し、相場以上の高い技術クオリティをご提供することをお約束いたします。
+                <p class="text-sm text-coral-100 leading-relaxed">
+                  <strong>※稼働状況について：</strong>
+                  現在も日中は大手企業様のミッションクリティカルな開発案件に最前線で参画しているため、平日の日中帯は即時のご返信が難しい場合がございます。その分、最新の実務知見をダイレクトに還元し、相場以上の高い技術クオリティをご提供することをお約束いたします。
                 </p>
               </div>
             </div>
@@ -59,39 +75,17 @@ import FadeIn from "./FadeIn.astro";
         </FadeIn>
 
         <!-- Qualifications (Subtle) -->
-        <!-- <FadeIn client:visible delay={0.4} direction="up" className="mt-8 px-2">
+        <!-- <FadeIn delay={0.4} direction="up" class="mt-8 px-2">
           <h4
-            class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3"
+            class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3"
           >
             保有資格・認定
           </h4>
-          <ul class="text-sm text-gray-400 space-y-2">
+          <ul class="text-sm text-gray-300 space-y-2">
             <li class="flex items-center">
-              <svg
-                class="w-4 h-4 mr-2 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg
-              >
               AWS Certified Solutions Architect - Professional (SAP)
             </li>
             <li class="flex items-center">
-              <svg
-                class="w-4 h-4 mr-2 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg
-              >
               応用情報技術者試験（AP）
             </li>
           </ul>
@@ -100,67 +94,56 @@ import FadeIn from "./FadeIn.astro";
 
       <!-- Right: Tech Stack -->
       <div class="lg:col-span-5">
-        <FadeIn delay={0.3} direction="right">
-          <h3 class="text-xl font-bold mb-6 flex items-center">
+        <FadeIn delay={0.2} direction="right">
+          <h3 class="text-xl font-bold mb-6 flex items-center text-white">
             <svg
-              class="w-5 h-5 mr-2 text-coral-500"
+              class="w-5 h-5 mr-2 text-coral-400 shrink-0"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
-              ><path
+              aria-hidden="true"
+            >
+              <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg
-            >
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+            </svg>
             コア・テクノロジー
           </h3>
 
-          <div class="grid grid-cols-2 gap-3">
+          <ul class="grid grid-cols-2 gap-3" role="list">
             {
-              [
-                { name: "Java / Spring", icon: "java/java-original.svg" },
-                { name: "Python", icon: "python/python-original.svg" },
-                {
-                  name: "AWS",
-                  icon: "amazonwebservices/amazonwebservices-original-wordmark.svg",
-                },
-                { name: "React", icon: "react/react-original.svg" },
-                {
-                  name: "TypeScript",
-                  icon: "typescript/typescript-original.svg",
-                },
-                { name: "Docker", icon: "docker/docker-original.svg" },
-                { name: "Oracle / SQL", icon: "oracle/oracle-original.svg" },
-                { name: "Git / CI/CD", icon: "git/git-original.svg" },
-              ].map((skill, index) => (
-                <FadeIn delay={0.4 + index * 0.06} direction="up">
-                  <div class="flex items-center space-x-3 bg-gray-900/80 p-3 rounded-xl border border-gray-800 hover:border-coral-500/50 hover:bg-gray-800 transition-all duration-300">
-                    <img
-                      src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${skill.icon}`}
-                      alt=""
-                      width="24"
-                      height="24"
-                      class="w-6 h-6 object-contain shrink-0"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span class="text-sm font-medium text-gray-300">
-                      {skill.name}
-                    </span>
-                  </div>
-                </FadeIn>
+              skills.map((skill, index) => (
+                <li>
+                  <FadeIn delay={0.25 + index * 0.05} direction="up">
+                    <div class="flex items-center gap-3 bg-gray-900/85 p-3.5 rounded-xl border border-gray-800 hover:border-coral-500/50 hover:bg-gray-800/80 transition-colors duration-200">
+                      <img
+                        src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${skill.icon}`}
+                        alt=""
+                        width="24"
+                        height="24"
+                        class="w-6 h-6 object-contain shrink-0"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="text-sm font-medium text-gray-200">
+                        {skill.name}
+                      </span>
+                    </div>
+                  </FadeIn>
+                </li>
               ))
             }
-          </div>
+          </ul>
 
           <FadeIn
-            delay={0.6}
+            delay={0.45}
             direction="up"
             class="mt-8 p-5 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl"
           >
             <h4 class="text-sm font-semibold text-white mb-2">得意領域</h4>
-            <p class="text-sm text-gray-400 leading-relaxed">
+            <p class="text-sm text-gray-300 leading-relaxed">
               堅牢なバックエンド設計（Java/Spring
               Boot）、クラウドネイティブなインフラ構築（AWS）、および要件定義から実装・テストまでを一貫して遂行するフルサイクル開発を得意としています。
             </p>

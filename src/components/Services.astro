@@ -1,14 +1,60 @@
 ---
 import FadeIn from "./FadeIn.astro";
+
+const services = [
+  {
+    title: "Webシステム・アプリ開発",
+    inquiryType: "Webシステム・アプリ開発",
+    tags: ["AWS", "Spring Boot", "要件定義", "設計・開発"],
+    pricing: "プロジェクト規模に応じた個別お見積り",
+    iconPaths: ["M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"],
+    description:
+      "既存システムの機能追加から新規Webサービスのゼロベース開発まで対応。Spring Bootを用いた堅牢なバックエンド開発や、AWSを活用したスケーラブルなインフラ構築・運用を得意としています。大企業での経験を活かし、高品質なアーキテクチャを設計します。",
+  },
+  {
+    title: "ITコンサルティング・PMO支援",
+    inquiryType: "ITコンサルティング・PMO支援",
+    tags: ["IT戦略", "技術顧問", "PMO", "ベンダー折衝"],
+    pricing: "月額顧問契約 または プロジェクト単位",
+    iconPaths: [
+      "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+    ],
+    description:
+      "「システムを導入したいが何から始めればいいか分からない」「開発ベンダーとのコミュニケーションがうまくいかない」といった経営課題を技術面からサポートします。要件定義、技術選定、プロジェクトマネジメントなど、貴社の右腕としてプロジェクトを推進します。",
+  },
+  {
+    title: "モダンWebサイト・LP制作",
+    inquiryType: "モダンWebサイト・LP制作",
+    tags: ["Astro", "React", "UI/UX", "SEO対策"],
+    pricing: "要件・ページ数に応じた個別お見積り",
+    iconPaths: [
+      "M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9",
+    ],
+    description:
+      "最新の技術スタック（Astro, React等）を用いた、表示速度が圧倒的に速くSEOに強いコーポレートサイトやランディングページ（LP）の制作を行います。デザインカンプからの精緻なコーディングはもちろん、要件に合わせたモダンなUI/UXをご提供します。",
+  },
+  {
+    title: "業務効率化・自動化支援（DX）",
+    inquiryType: "業務効率化・自動化支援（DX）",
+    tags: ["Python", "RPA", "API連携", "DX推進"],
+    pricing: "単発開発〜継続的な改善支援まで対応",
+    iconPaths: [
+      "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z",
+      "M15 12a3 3 0 11-6 0 3 3 0 016 0z",
+    ],
+    description:
+      "日々の定型業務や手作業を、PythonスクリプトやRPA、各種SaaSのAPI連携を用いて自動化します。「痒い所に手が届く」社内ツールの開発により、業務コストの大幅な削減とヒューマンエラーの防止を実現します。",
+  },
+];
 ---
 
-<section id="services" class="relative py-24 px-4 sm:px-6 lg:px-8">
+<section id="services" class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-6xl mx-auto">
-    <FadeIn class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
-        提供サービス<span class="text-coral-500">.</span>
+    <FadeIn class="text-center mb-14 sm:mb-16">
+      <h2 class="text-3xl sm:text-4xl font-extrabold font-plus-jakarta mb-4">
+        提供サービス<span class="text-coral-400" aria-hidden="true">.</span>
       </h2>
-      <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+      <p class="text-gray-300 max-w-2xl mx-auto text-base sm:text-lg">
         小規模な機能追加から、技術顧問・PMOとしてのプロジェクト推進まで。<br
           class="hidden sm:block"
         />
@@ -16,258 +62,113 @@ import FadeIn from "./FadeIn.astro";
       </p>
     </FadeIn>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Service 1: Web Systems -->
-      <FadeIn delay={0.1} direction="up" class="h-full">
-        <div
-          class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-coral-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-          </div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div
-              class="w-14 h-14 bg-coral-500/20 rounded-xl flex items-center justify-center mb-6"
-            >
-              <svg
-                class="w-7 h-7 text-coral-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-              </svg>
-            </div>
-            <h3 class="text-2xl font-bold mb-4 text-white">
-              Webシステム・アプリ開発
-            </h3>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >AWS</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >Spring Boot</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >要件定義</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >設計・開発</span
-              >
-            </div>
-            <p class="text-gray-400 leading-relaxed mb-8 flex-grow">
-              既存システムの機能追加から新規Webサービスのゼロベース開発まで対応。<strong
-                >Spring Boot</strong
-              >を用いた堅牢なバックエンド開発や、<strong>AWS</strong
-              >を活用したスケーラブルなインフラ構築・運用を得意としています。大企業での経験を活かし、高品質なアーキテクチャを設計します。
-            </p>
-            <div class="mt-auto pt-6 border-t border-gray-800">
-              <p class="text-sm text-gray-500 mb-1">料金・納期</p>
-              <p class="text-coral-400 font-semibold">
-                プロジェクト規模に応じた個別お見積り
-              </p>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      {
+        services.map((service, index) => (
+          <FadeIn delay={0.08 * (index + 1)} direction="up" class="h-full">
+            <article class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-6 sm:p-8 hover:border-coral-500/50 transition-colors duration-200 overflow-hidden flex flex-col h-full">
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-coral-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                aria-hidden="true"
+              />
+              <div class="relative z-10 flex flex-col h-full">
+                <div
+                  class="w-14 h-14 bg-coral-500/15 border border-coral-500/25 rounded-xl flex items-center justify-center mb-6"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="w-7 h-7 text-coral-300"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    {service.iconPaths.map((d) => (
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d={d}
+                      />
+                    ))}
+                  </svg>
+                </div>
 
-      <!-- Service 2: IT Consulting & PMO -->
-      <FadeIn delay={0.2} direction="up" class="h-full">
-        <div
-          class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-coral-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-          </div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div
-              class="w-14 h-14 bg-coral-500/20 rounded-xl flex items-center justify-center mb-6"
-            >
-              <svg
-                class="w-7 h-7 text-coral-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                ></path>
-              </svg>
-            </div>
-            <h3 class="text-2xl font-bold mb-4 text-white">
-              ITコンサルティング・PMO支援
-            </h3>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >IT戦略</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >技術顧問</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >PMO</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >ベンダー折衝</span
-              >
-            </div>
-            <p class="text-gray-400 leading-relaxed mb-8 flex-grow">
-              「システムを導入したいが何から始めればいいか分からない」「開発ベンダーとのコミュニケーションがうまくいかない」といった経営課題を技術面からサポートします。要件定義、技術選定、プロジェクトマネジメントなど、貴社の右腕としてプロジェクトを推進します。
-            </p>
-            <div class="mt-auto pt-6 border-t border-gray-800">
-              <p class="text-sm text-gray-500 mb-1">料金・納期</p>
-              <p class="text-coral-400 font-semibold">
-                月額顧問契約 または プロジェクト単位
-              </p>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
+                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-white">
+                  {service.title}
+                </h3>
 
-      <!-- Service 3: Modern Web Sites -->
-      <FadeIn delay={0.3} direction="up" class="h-full">
-        <div
-          class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-coral-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-          </div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div
-              class="w-14 h-14 bg-coral-500/20 rounded-xl flex items-center justify-center mb-6"
-            >
-              <svg
-                class="w-7 h-7 text-coral-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
-                ></path>
-              </svg>
-            </div>
-            <h3 class="text-2xl font-bold mb-4 text-white">
-              モダンWebサイト・LP制作
-            </h3>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >Astro</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >React</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >UI/UX</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >SEO対策</span
-              >
-            </div>
-            <p class="text-gray-400 leading-relaxed mb-8 flex-grow">
-              最新の技術スタック（Astro,
-              React等）を用いた、表示速度が圧倒的に速くSEOに強いコーポレートサイトやランディングページ（LP）の制作を行います。デザインカンプからの精緻なコーディングはもちろん、要件に合わせたモダンなUI/UXをご提供します。
-            </p>
-            <div class="mt-auto pt-6 border-t border-gray-800">
-              <p class="text-sm text-gray-500 mb-1">料金・納期</p>
-              <p class="text-coral-400 font-semibold">
-                要件・ページ数に応じた個別お見積り
-              </p>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
+                <ul class="flex flex-wrap gap-2 mb-6" role="list">
+                  {service.tags.map((tag) => (
+                    <li class="text-xs font-semibold px-2.5 py-1 bg-gray-800/90 text-gray-200 rounded-md border border-gray-700">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
 
-      <!-- Service 4: Automation & DX -->
-      <FadeIn delay={0.4} direction="up" class="h-full">
-        <div
-          class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-coral-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-          >
-          </div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div
-              class="w-14 h-14 bg-coral-500/20 rounded-xl flex items-center justify-center mb-6"
-            >
-              <svg
-                class="w-7 h-7 text-coral-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                ></path>
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-            </div>
-            <h3 class="text-2xl font-bold mb-4 text-white">
-              業務効率化・自動化支援（DX）
-            </h3>
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >Python</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >RPA</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >API連携</span
-              >
-              <span
-                class="text-xs font-semibold px-2.5 py-1 bg-gray-800 text-gray-300 rounded-md border border-gray-700"
-                >DX推進</span
-              >
-            </div>
-            <p class="text-gray-400 leading-relaxed mb-8 flex-grow">
-              日々の定型業務や手作業を、PythonスクリプトやRPA、各種SaaSのAPI連携を用いて自動化します。「痒い所に手が届く」社内ツールの開発により、業務コストの大幅な削減とヒューマンエラーの防止を実現します。
-            </p>
-            <div class="mt-auto pt-6 border-t border-gray-800">
-              <p class="text-sm text-gray-500 mb-1">料金・納期</p>
-              <p class="text-coral-400 font-semibold">
-                単発開発〜継続的な改善支援まで対応
-              </p>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
+                <p class="text-gray-300 leading-relaxed mb-8 grow">
+                  {service.description}
+                </p>
+
+                <div class="mt-auto pt-5 border-t border-gray-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium text-gray-400 mb-1">
+                      料金・納期
+                    </p>
+                    <p class="text-sm sm:text-base text-coral-300 font-semibold">
+                      {service.pricing}
+                    </p>
+                  </div>
+                  <a
+                    href="#contact"
+                    data-inquiry-select={service.inquiryType}
+                    class="inline-flex items-center gap-1.5 min-h-11 px-3 -mx-3 sm:mx-0 text-sm font-semibold text-white hover:text-coral-300 transition-colors shrink-0"
+                  >
+                    <span>
+                      相談する
+                      <span class="sr-only">（{service.title}）</span>
+                    </span>
+                    <svg
+                      class="w-4 h-4 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </FadeIn>
+        ))
+      }
     </div>
   </div>
 </section>
+
+<script>
+  declare global {
+    interface Window {
+      __techiSelectedInquiry?: string;
+    }
+  }
+
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-inquiry-select]")
+    .forEach((link) => {
+      link.addEventListener("click", () => {
+        const inquiryType = link.dataset.inquirySelect;
+        if (!inquiryType) return;
+        window.__techiSelectedInquiry = inquiryType;
+        window.dispatchEvent(
+          new CustomEvent("tech-i:select-inquiry", { detail: inquiryType }),
+        );
+      });
+    });
+</script>

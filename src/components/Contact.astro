@@ -1,33 +1,35 @@
 ---
-// Contact.astro
 import ContactForm from "./ContactForm";
 import FadeIn from "./FadeIn.astro";
 ---
 
 <section
   id="contact"
-  class="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
+  class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
 >
-  <!-- Background Elements -->
+  <!-- 背景装飾 -->
   <div
-    class="absolute inset-0 bg-gradient-to-br from-coral-900/20 to-transparent"
+    class="absolute inset-0 bg-gradient-to-br from-coral-900/20 to-transparent pointer-events-none"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="absolute top-0 right-0 w-[500px] h-[500px] bg-coral-600/10 rounded-full blur-[100px] opacity-50"
+    class="absolute top-0 right-0 w-[500px] h-[500px] bg-coral-600/10 rounded-full blur-[100px] opacity-50 pointer-events-none"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] opacity-30"
+    class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] opacity-30 pointer-events-none"
+    aria-hidden="true"
   >
   </div>
 
   <div class="relative z-10 max-w-5xl mx-auto">
     <FadeIn class="text-center mb-12">
-      <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
-        コンタクト<span class="text-coral-500">.</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold font-plus-jakarta mb-4">
+        コンタクト<span class="text-coral-400" aria-hidden="true">.</span>
       </h2>
-      <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+      <p class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto">
         システム開発のご相談から、エンジニア同士の交流まで。<br
           class="hidden sm:block"
         />
@@ -35,40 +37,34 @@ import FadeIn from "./FadeIn.astro";
       </p>
     </FadeIn>
 
-    <!-- React Contact Form (Client Side) -->
-    <FadeIn
-      delay={0.2}
-      direction="up"
-      class="max-w-3xl mx-auto"
-    >
+    <!-- React Contact Form（画面表示時にハイドレート） -->
+    <FadeIn delay={0.15} direction="up" class="max-w-3xl mx-auto">
       <ContactForm client:visible />
     </FadeIn>
 
-    <!-- Direct Email Fallback -->
-    <FadeIn
-      delay={0.4}
-      direction="up"
-      class="mt-16 text-center"
-    >
-      <p class="text-sm text-gray-500 mb-2">
+    <!-- 直接メール導線 -->
+    <FadeIn delay={0.3} direction="up" class="mt-14 text-center">
+      <p class="text-sm text-gray-400 mb-2">
         フォームが利用できない場合・直接のメールはこちら：
       </p>
       <a
         href="mailto:r.takeuchi@tech-i.net"
-        class="inline-flex items-center text-gray-300 hover:text-coral-400 transition-colors"
+        class="inline-flex items-center justify-center min-h-11 px-4 text-gray-200 hover:text-coral-300 underline underline-offset-4 transition-colors"
       >
         <svg
-          class="w-5 h-5 mr-2"
+          class="w-5 h-5 mr-2 shrink-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          ><path
+          aria-hidden="true"
+        >
+          <path
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-          ></path></svg
-        >
+          ></path>
+        </svg>
         r.takeuchi@tech-i.net
       </a>
     </FadeIn>

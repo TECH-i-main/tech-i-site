@@ -1,15 +1,103 @@
-import { useState, type SubmitEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type SubmitEvent,
+} from "react";
+
+type TabType = "business" | "meetup";
+
+const INQUIRY_OPTIONS = [
+  { value: "Webシステム・アプリ開発", label: "Webシステム・アプリ開発" },
+  {
+    value: "ITコンサルティング・PMO支援",
+    label: "ITコンサルティング・PMO支援",
+  },
+  { value: "モダンWebサイト・LP制作", label: "モダンWebサイト・LP制作" },
+  {
+    value: "業務効率化・自動化支援（DX）",
+    label: "業務効率化・自動化支援（DX）",
+  },
+  { value: "その他", label: "その他・全体的なご相談" },
+] as const;
+
+declare global {
+  interface Window {
+    __techiSelectedInquiry?: string;
+  }
+}
 
 export default function ContactForm() {
-  const [activeTab, setActiveTab] = useState<"business" | "meetup">("business");
+  const [activeTab, setActiveTab] = useState<TabType>("business");
+  const [selectedInquiryType, setSelectedInquiryType] = useState<string>(
+    INQUIRY_OPTIONS[0].value,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const businessTabRef = useRef<HTMLButtonElement>(null);
+  const meetupTabRef = useRef<HTMLButtonElement>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
   // Web3Formsのアクセスキー
   const WEB3FORMS_ACCESS_KEY = "b7546ad7-6951-4c2f-ad5b-208f5bd03bc9";
+
+  // サービスカードからの相談クリック時に該当種別を自動選択
+  useEffect(() => {
+    const applyInquirySelection = (inquiryType?: string) => {
+      if (!inquiryType) return;
+      const isValid = INQUIRY_OPTIONS.some((opt) => opt.value === inquiryType);
+      if (isValid) {
+        setActiveTab("business");
+        setSelectedInquiryType(inquiryType);
+        setSubmitStatus("idle");
+      }
+    };
+
+    if (window.__techiSelectedInquiry) {
+      applyInquirySelection(window.__techiSelectedInquiry);
+      delete window.__techiSelectedInquiry;
+    }
+
+    const handleSelectInquiry = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      applyInquirySelection(customEvent.detail);
+      delete window.__techiSelectedInquiry;
+    };
+
+    window.addEventListener("tech-i:select-inquiry", handleSelectInquiry);
+    return () => {
+      window.removeEventListener("tech-i:select-inquiry", handleSelectInquiry);
+    };
+  }, []);
+
+  // 送信完了時に見出しへフォーカス移動（キーボード・スクリーンリーダー配慮）
+  useEffect(() => {
+    if (submitStatus === "success") {
+      successHeadingRef.current?.focus();
+    }
+  }, [submitStatus]);
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const nextTab: TabType = activeTab === "business" ? "meetup" : "business";
+      setActiveTab(nextTab);
+      (nextTab === "business" ? businessTabRef : meetupTabRef).current?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActiveTab("business");
+      businessTabRef.current?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActiveTab("meetup");
+      meetupTabRef.current?.focus();
+    }
+  };
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -32,7 +120,7 @@ export default function ContactForm() {
 
       const result = await response.json();
 
-      if (response.status === 200) {
+      if (response.ok) {
         setSubmitStatus("success");
       } else {
         console.error("Form submission error:", result);
@@ -55,8 +143,15 @@ export default function ContactForm() {
 
   if (submitStatus === "success") {
     return (
-      <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 sm:p-12 shadow-2xl text-center animate-fade-in">
-        <div className="w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+      <div
+        role="status"
+        aria-live="polite"
+        className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 sm:p-12 shadow-2xl text-center animate-fade-in"
+      >
+        <div
+          className="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6"
+          aria-hidden="true"
+        >
           <svg
             className="w-10 h-10"
             fill="none"
@@ -71,17 +166,22 @@ export default function ContactForm() {
             ></path>
           </svg>
         </div>
-        <h3 className="text-2xl font-bold text-white mb-4">
+        <h3
+          ref={successHeadingRef}
+          tabIndex={-1}
+          className="text-2xl font-bold text-white mb-4 focus:outline-none"
+        >
           送信が完了しました
         </h3>
-        <p className="text-gray-400 mb-8 leading-relaxed">
+        <p className="text-gray-300 mb-8 leading-relaxed">
           お問い合わせいただき、誠にありがとうございます。
           <br />
-          通常24時間以内に、担当者よりご返信いたします。
+          通常1営業日（24時間）以内を目安に、担当者よりご返信いたします。
         </p>
         <button
+          type="button"
           onClick={() => setSubmitStatus("idle")}
-          className="px-8 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
+          className="min-h-12 px-8 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
         >
           フォームに戻る
         </button>
@@ -91,320 +191,413 @@ export default function ContactForm() {
 
   return (
     <div className="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
-      {/* Tabs */}
-      <div className="flex p-1 space-x-1 bg-black/50 rounded-xl mb-8 border border-gray-800">
+      {/* タブ（WAI-ARIA tablist + 色以外の下線インジケーター付き） */}
+      <div
+        role="tablist"
+        aria-label="お問い合わせ種別"
+        className="grid grid-cols-2 p-1.5 gap-1.5 bg-black/60 rounded-xl mb-8 border border-gray-800"
+      >
         <button
+          ref={businessTabRef}
+          id="tab-business"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "business"}
+          tabIndex={activeTab === "business" ? 0 : -1}
           onClick={() => setActiveTab("business")}
-          className={`w-full py-3 text-sm sm:text-base font-semibold rounded-lg transition-all duration-200 ${
+          onKeyDown={handleTabKeyDown}
+          className={`relative min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
             activeTab === "business"
-              ? "bg-coral-600 text-white shadow-lg"
-              : "text-gray-400 hover:text-white hover:bg-gray-800/50"
+              ? "bg-coral-700 text-white shadow-lg after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:bg-white after:rounded-full"
+              : "text-gray-300 hover:text-white hover:bg-gray-800/70"
           }`}
         >
           お仕事のご相談・お見積り
         </button>
         <button
+          ref={meetupTabRef}
+          id="tab-meetup"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "meetup"}
+          tabIndex={activeTab === "meetup" ? 0 : -1}
           onClick={() => setActiveTab("meetup")}
-          className={`w-full py-3 text-sm sm:text-base font-semibold rounded-lg transition-all duration-200 ${
+          onKeyDown={handleTabKeyDown}
+          className={`relative min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
             activeTab === "meetup"
-              ? "bg-blue-600 text-white shadow-lg"
-              : "text-gray-400 hover:text-white hover:bg-gray-800/50"
+              ? "bg-blue-700 text-white shadow-lg after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:bg-white after:rounded-full"
+              : "text-gray-300 hover:text-white hover:bg-gray-800/70"
           }`}
         >
           エンジニア交流会への参加
         </button>
       </div>
 
-      {activeTab === "business" && (
-        <div className="mb-6 text-center">
-          <p className="text-sm text-gray-500">
-            ※ SESの協業提案や、各種営業・セールスを目的としたお問い合わせは固くお断りいたします。
-          </p>
-        </div>
-      )}
-
       {submitStatus === "error" && (
-        <div className="mb-6 p-4 bg-coral-900/50 border border-coral-500/50 rounded-lg text-coral-200 text-sm">
+        <div
+          role="alert"
+          className="mb-6 p-4 bg-coral-950/80 border border-coral-500/60 rounded-lg text-coral-100 text-sm"
+        >
           {errorMessage}
         </div>
       )}
 
-      {/* Business Form */}
+      {/* お仕事相談フォーム */}
       {activeTab === "business" && (
-        <form onSubmit={handleSubmit} className="space-y-6 animate-fade-in">
-          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-          {/* メールの件名（Web3Forms側の設定） */}
-          <input
-            type="hidden"
-            name="subject"
-            value="【TECH-i】HPからのお仕事のご相談"
-          />
-          <input
-            type="hidden"
-            name="from_name"
-            value="TECH-i コーポレートサイト"
-          />
+        <div role="tabpanel" aria-labelledby="tab-business">
+          <p className="mb-6 text-center text-sm text-gray-400">
+            ※ SESの協業提案や、各種営業・セールスを目的としたお問い合わせは固くお断りいたします。
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            aria-label="お仕事のご相談・お見積りフォーム"
+            className="space-y-6 animate-fade-in"
+          >
+            <input
+              type="hidden"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            {/* メールの件名（Web3Forms側の設定） */}
+            <input
+              type="hidden"
+              name="subject"
+              value="【TECH-i】HPからのお仕事のご相談"
+            />
+            <input
+              type="hidden"
+              name="from_name"
+              value="TECH-i コーポレートサイト"
+            />
+            {/* スパムボット対策ハニーポット（Web3Forms公式対応） */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label
+                  htmlFor="b_name"
+                  className="block text-sm font-medium text-gray-200 mb-2"
+                >
+                  お名前{" "}
+                  <span className="text-coral-400" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  id="b_name"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors"
+                  placeholder="山田 太郎"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="b_email"
+                  className="block text-sm font-medium text-gray-200 mb-2"
+                >
+                  メールアドレス{" "}
+                  <span className="text-coral-400" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  type="email"
+                  id="b_email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors"
+                  placeholder="taro@example.com"
+                />
+              </div>
+            </div>
+
             <div>
               <label
-                htmlFor="b_name"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                htmlFor="b_company"
+                className="block text-sm font-medium text-gray-200 mb-2"
               >
-                お名前 <span className="text-coral-500">*</span>
+                貴社名{" "}
+                <span className="text-gray-400 text-xs">（任意）</span>
               </label>
               <input
                 type="text"
-                id="b_name"
-                name="name"
-                required
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-500 focus:ring-1 focus:ring-coral-500 transition-colors"
-                placeholder="山田 太郎"
+                id="b_company"
+                name="company"
+                autoComplete="organization"
+                className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors"
+                placeholder="株式会社〇〇"
               />
             </div>
+
             <div>
               <label
-                htmlFor="b_email"
-                className="block text-sm font-medium text-gray-300 mb-2"
+                htmlFor="b_type"
+                className="block text-sm font-medium text-gray-200 mb-2"
               >
-                メールアドレス <span className="text-coral-500">*</span>
+                ご相談の種類
               </label>
-              <input
-                type="email"
-                id="b_email"
-                name="email"
-                required
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-500 focus:ring-1 focus:ring-coral-500 transition-colors"
-                placeholder="taro@example.com"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="b_company"
-              className="block text-sm font-medium text-gray-300 mb-2"
-            >
-              貴社名 <span className="text-gray-500 text-xs">（任意）</span>
-            </label>
-            <input
-              type="text"
-              id="b_company"
-              name="company"
-              className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-500 focus:ring-1 focus:ring-coral-500 transition-colors"
-              placeholder="株式会社〇〇"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="b_type"
-              className="block text-sm font-medium text-gray-300 mb-2"
-            >
-              ご相談の種類
-            </label>
-            <select
-              id="b_type"
-              name="inquiry_type"
-              className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-500 focus:ring-1 focus:ring-coral-500 transition-colors appearance-none"
-            >
-              <option value="Webシステム・アプリ開発">
-                Webシステム・アプリ開発
-              </option>
-              <option value="ITコンサルティング・PMO支援">
-                ITコンサルティング・PMO支援
-              </option>
-              <option value="モダンWebサイト・LP制作">
-                モダンWebサイト・LP制作
-              </option>
-              <option value="業務効率化・自動化支援（DX）">
-                業務効率化・自動化支援（DX）
-              </option>
-              <option value="その他">その他・全体的なご相談</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="b_message"
-              className="block text-sm font-medium text-gray-300 mb-2"
-            >
-              ご相談内容 <span className="text-coral-500">*</span>
-            </label>
-            <textarea
-              id="b_message"
-              name="message"
-              required
-              rows={5}
-              className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-500 focus:ring-1 focus:ring-coral-500 transition-colors"
-              placeholder="現在の課題やご希望の要件、予算感・納期目安など、お分かりになる範囲でご記入ください。"
-            ></textarea>
-          </div>
-
-          <div className="pt-4 flex flex-col items-center">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full sm:w-auto px-12 py-4 bg-coral-600 text-white font-bold rounded-lg hover:bg-coral-700 transition-all duration-300 shadow-lg hover:shadow-coral-500/50 flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? "送信中..." : "送信する"}
-              {!isSubmitting && (
+              <div className="relative">
+                <select
+                  id="b_type"
+                  name="inquiry_type"
+                  value={selectedInquiryType}
+                  onChange={(e) => setSelectedInquiryType(e.target.value)}
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg pl-4 pr-11 py-3 text-white focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors appearance-none cursor-pointer"
+                >
+                  {INQUIRY_OPTIONS.map((option) => (
+                    <option
+                      key={option.value}
+                      value={option.value}
+                      className="bg-gray-900 text-white"
+                    >
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
                 <svg
-                  className="w-5 h-5 ml-2 -mr-1"
+                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    d="M19 9l-7 7-7-7"
                   ></path>
                 </svg>
-              )}
-            </button>
-            <p className="mt-4 text-xs text-gray-500 text-center">
-              ※送信後、通常24時間以内にご返信いたします。
-            </p>
-          </div>
-        </form>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="b_message"
+                className="block text-sm font-medium text-gray-200 mb-2"
+              >
+                ご相談内容{" "}
+                <span className="text-coral-400" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <textarea
+                id="b_message"
+                name="message"
+                required
+                rows={5}
+                className="w-full bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors"
+                placeholder="現在の課題やご希望の要件、予算感・納期目安など、お分かりになる範囲でご記入ください。"
+              ></textarea>
+            </div>
+
+            <div className="pt-2 flex flex-col items-center">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto min-h-12 px-12 py-3.5 bg-coral-700 hover:bg-coral-600 text-white font-bold rounded-lg transition-colors duration-200 shadow-lg shadow-coral-950/50 inline-flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                <span>{isSubmitting ? "送信中..." : "送信する"}</span>
+                {!isSubmitting && (
+                  <svg
+                    className="w-5 h-5 ml-2 -mr-1 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    ></path>
+                  </svg>
+                )}
+              </button>
+              <p className="mt-4 text-xs text-gray-400 text-center">
+                ※送信後、通常1営業日（24時間）以内を目安にご返信いたします。
+              </p>
+            </div>
+          </form>
+        </div>
       )}
 
-      {/* Meetup Form */}
+      {/* エンジニア交流会フォーム */}
       {activeTab === "meetup" && (
-        <form onSubmit={handleSubmit} className="space-y-6 animate-fade-in">
-          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-          <input
-            type="hidden"
-            name="subject"
-            value="【TECH-i】エンジニア交流会 参加希望"
-          />
-          <input type="hidden" name="from_name" value="TECH-i 交流会受付" />
+        <div role="tabpanel" aria-labelledby="tab-meetup">
+          <form
+            onSubmit={handleSubmit}
+            aria-label="エンジニア交流会 参加フォーム"
+            className="space-y-6 animate-fade-in"
+          >
+            <input
+              type="hidden"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="【TECH-i】エンジニア交流会 参加希望"
+            />
+            <input type="hidden" name="from_name" value="TECH-i 交流会受付" />
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
 
-          <div className="p-4 bg-blue-900/20 border border-blue-800/50 rounded-lg mb-6">
-            <p className="text-sm text-blue-200">
-              情報交換や技術トークを目的に、不定期でエンジニア交流会（オンライン/オフライン）を開催しています。
-              <br />
-              フリーランス、企業所属問わず、お気軽にご連絡ください！
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label
-                htmlFor="m_name"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                お名前 / ハンドルネーム <span className="text-coral-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="m_name"
-                name="name"
-                required
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                placeholder="やまだ"
-              />
+            <div className="p-4 bg-blue-950/50 border border-blue-700/50 rounded-lg mb-6">
+              <p className="text-sm text-blue-100 leading-relaxed">
+                情報交換や技術トークを目的に、不定期でエンジニア交流会（オンライン/オフライン）を開催しています。
+                <br />
+                フリーランス、企業所属問わず、お気軽にご連絡ください！
+              </p>
             </div>
-            <div>
-              <label
-                htmlFor="m_email"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                連絡用メールアドレス <span className="text-coral-500">*</span>
-              </label>
-              <input
-                type="email"
-                id="m_email"
-                name="email"
-                required
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                placeholder="taro@example.com"
-              />
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label
-                htmlFor="m_role"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                メインの役割・職種
-              </label>
-              <input
-                type="text"
-                id="m_role"
-                name="role"
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                placeholder="例: バックエンドエンジニア"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="m_social"
-                className="block text-sm font-medium text-gray-300 mb-2"
-              >
-                X(Twitter) / GitHub等{" "}
-                <span className="text-gray-500 text-xs">（任意）</span>
-              </label>
-              <input
-                type="text"
-                id="m_social"
-                name="social_url"
-                className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                placeholder="https://github.com/..."
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="m_message"
-              className="block text-sm font-medium text-gray-300 mb-2"
-            >
-              メッセージ・興味のある技術等{" "}
-              <span className="text-coral-500">*</span>
-            </label>
-            <textarea
-              id="m_message"
-              name="message"
-              required
-              rows={4}
-              className="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-              placeholder="自己紹介や、最近気になっている技術などをご自由にどうぞ！"
-            ></textarea>
-          </div>
-
-          <div className="pt-4 flex flex-col items-center">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full sm:w-auto px-12 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-blue-500/50 flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? "送信中..." : "参加希望を送信する"}
-              {!isSubmitting && (
-                <svg
-                  className="w-5 h-5 ml-2 -mr-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label
+                  htmlFor="m_name"
+                  className="block text-sm font-medium text-gray-200 mb-2"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                  ></path>
-                </svg>
-              )}
-            </button>
-            <p className="mt-4 text-xs text-gray-500 text-center">
-              ※次回の開催日程が決まり次第、メールにてご案内いたします。
-            </p>
-          </div>
-        </form>
+                  お名前 / ハンドルネーム{" "}
+                  <span className="text-coral-400" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  id="m_name"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                  placeholder="やまだ"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="m_email"
+                  className="block text-sm font-medium text-gray-200 mb-2"
+                >
+                  連絡用メールアドレス{" "}
+                  <span className="text-coral-400" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  type="email"
+                  id="m_email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                  placeholder="taro@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label
+                  htmlFor="m_role"
+                  className="block text-sm font-medium text-gray-200 mb-2"
+                >
+                  メインの役割・職種
+                </label>
+                <input
+                  type="text"
+                  id="m_role"
+                  name="role"
+                  autoComplete="organization-title"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                  placeholder="例: バックエンドエンジニア"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="m_social"
+                  className="block text-sm font-medium text-gray-200 mb-2"
+                >
+                  X(Twitter) / GitHub等{" "}
+                  <span className="text-gray-400 text-xs">（任意）</span>
+                </label>
+                <input
+                  type="text"
+                  id="m_social"
+                  name="social_url"
+                  autoComplete="url"
+                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                  placeholder="https://github.com/..."
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="m_message"
+                className="block text-sm font-medium text-gray-200 mb-2"
+              >
+                メッセージ・興味のある技術等{" "}
+                <span className="text-coral-400" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <textarea
+                id="m_message"
+                name="message"
+                required
+                rows={4}
+                className="w-full bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-colors"
+                placeholder="自己紹介や、最近気になっている技術などをご自由にどうぞ！"
+              ></textarea>
+            </div>
+
+            <div className="pt-2 flex flex-col items-center">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto min-h-12 px-12 py-3.5 bg-blue-700 hover:bg-blue-600 text-white font-bold rounded-lg transition-colors duration-200 shadow-lg shadow-blue-950/50 inline-flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                <span>{isSubmitting ? "送信中..." : "参加希望を送信する"}</span>
+                {!isSubmitting && (
+                  <svg
+                    className="w-5 h-5 ml-2 -mr-1 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                    ></path>
+                  </svg>
+                )}
+              </button>
+              <p className="mt-4 text-xs text-gray-400 text-center">
+                ※次回の開催日程が決まり次第、メールにてご案内いたします。
+              </p>
+            </div>
+          </form>
+        </div>
       )}
     </div>
   );
