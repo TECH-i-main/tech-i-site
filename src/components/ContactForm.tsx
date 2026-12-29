@@ -206,13 +206,19 @@ export default function ContactForm() {
           tabIndex={activeTab === "business" ? 0 : -1}
           onClick={() => setActiveTab("business")}
           onKeyDown={handleTabKeyDown}
-          className={`relative min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
+          className={`inline-flex items-center justify-center gap-2 min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
             activeTab === "business"
-              ? "bg-coral-700 text-white shadow-lg after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:bg-white after:rounded-full"
+              ? "bg-coral-700 text-white shadow-lg ring-1 ring-white/25"
               : "text-gray-300 hover:text-white hover:bg-gray-800/70"
           }`}
         >
-          お仕事のご相談・お見積り
+          {activeTab === "business" && (
+            <span
+              className="w-2 h-2 rounded-full bg-white shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span>お仕事のご相談・お見積り</span>
         </button>
         <button
           ref={meetupTabRef}
@@ -223,13 +229,19 @@ export default function ContactForm() {
           tabIndex={activeTab === "meetup" ? 0 : -1}
           onClick={() => setActiveTab("meetup")}
           onKeyDown={handleTabKeyDown}
-          className={`relative min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
+          className={`inline-flex items-center justify-center gap-2 min-h-12 px-3 py-3 text-sm sm:text-base font-semibold rounded-lg transition-colors duration-200 ${
             activeTab === "meetup"
-              ? "bg-blue-700 text-white shadow-lg after:content-[''] after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:bg-white after:rounded-full"
+              ? "bg-blue-700 text-white shadow-lg ring-1 ring-white/25"
               : "text-gray-300 hover:text-white hover:bg-gray-800/70"
           }`}
         >
-          エンジニア交流会への参加
+          {activeTab === "meetup" && (
+            <span
+              className="w-2 h-2 rounded-full bg-white shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span>エンジニア交流会への参加</span>
         </button>
       </div>
 
@@ -347,39 +359,23 @@ export default function ContactForm() {
               >
                 ご相談の種類
               </label>
-              <div className="relative">
-                <select
-                  id="b_type"
-                  name="inquiry_type"
-                  value={selectedInquiryType}
-                  onChange={(e) => setSelectedInquiryType(e.target.value)}
-                  className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg pl-4 pr-11 py-3 text-white focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors appearance-none cursor-pointer"
-                >
-                  {INQUIRY_OPTIONS.map((option) => (
-                    <option
-                      key={option.value}
-                      value={option.value}
-                      className="bg-gray-900 text-white"
-                    >
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <svg
-                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 9l-7 7-7-7"
-                  ></path>
-                </svg>
-              </div>
+              <select
+                id="b_type"
+                name="inquiry_type"
+                value={selectedInquiryType}
+                onChange={(e) => setSelectedInquiryType(e.target.value)}
+                className="w-full min-h-12 bg-black/60 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-coral-400 focus:ring-1 focus:ring-coral-400 transition-colors cursor-pointer"
+              >
+                {INQUIRY_OPTIONS.map((option) => (
+                  <option
+                    key={option.value}
+                    value={option.value}
+                    className="bg-gray-900 text-white"
+                  >
+                    {option.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>

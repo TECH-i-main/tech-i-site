@@ -1,18 +1,53 @@
 ---
 import FadeIn from "./FadeIn.astro";
 
-const skills = [
-  { name: "Java / Spring", icon: "java/java-original.svg" },
-  { name: "Python", icon: "python/python-original.svg" },
+interface SkillItem {
+  name: string;
+  badge: string;
+  accentClass: string;
+}
+
+const skills: SkillItem[] = [
+  {
+    name: "Java / Spring",
+    badge: "Jv",
+    accentClass: "bg-orange-500/15 text-orange-300 border-orange-400/30",
+  },
+  {
+    name: "Python",
+    badge: "Py",
+    accentClass: "bg-sky-500/15 text-sky-300 border-sky-400/30",
+  },
   {
     name: "AWS",
-    icon: "amazonwebservices/amazonwebservices-original-wordmark.svg",
+    badge: "AWS",
+    accentClass: "bg-amber-500/15 text-amber-300 border-amber-400/30",
   },
-  { name: "React", icon: "react/react-original.svg" },
-  { name: "TypeScript", icon: "typescript/typescript-original.svg" },
-  { name: "Docker", icon: "docker/docker-original.svg" },
-  { name: "Oracle / SQL", icon: "oracle/oracle-original.svg" },
-  { name: "Git / CI/CD", icon: "git/git-original.svg" },
+  {
+    name: "React",
+    badge: "Re",
+    accentClass: "bg-cyan-500/15 text-cyan-300 border-cyan-400/30",
+  },
+  {
+    name: "TypeScript",
+    badge: "TS",
+    accentClass: "bg-blue-500/15 text-blue-300 border-blue-400/30",
+  },
+  {
+    name: "Docker",
+    badge: "Dk",
+    accentClass: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+  },
+  {
+    name: "Oracle / SQL",
+    badge: "SQL",
+    accentClass: "bg-rose-500/15 text-rose-300 border-rose-400/30",
+  },
+  {
+    name: "Git / CI/CD",
+    badge: "Git",
+    accentClass: "bg-coral-500/15 text-coral-300 border-coral-400/30",
+  },
 ];
 ---
 
@@ -118,16 +153,13 @@ const skills = [
                 <li>
                   <FadeIn delay={0.25 + index * 0.05} direction="up">
                     <div class="flex items-center gap-3 bg-gray-900/85 p-3.5 rounded-xl border border-gray-800 hover:border-coral-500/50 hover:bg-gray-800/80 transition-colors duration-200">
-                      <img
-                        src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${skill.icon}`}
-                        alt=""
-                        width="24"
-                        height="24"
-                        class="w-6 h-6 object-contain shrink-0"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span class="text-sm font-medium text-gray-200">
+                      <span
+                        aria-hidden="true"
+                        class={`inline-flex items-center justify-center w-8 h-8 rounded-lg border text-[11px] font-bold tracking-tight shrink-0 font-plus-jakarta ${skill.accentClass}`}
+                      >
+                        {skill.badge}
+                      </span>
+                      <span class="text-sm font-medium text-gray-100">
                         {skill.name}
                       </span>
                     </div>
