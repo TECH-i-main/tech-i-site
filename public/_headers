@@ -1,0 +1,16 @@
+# Cloudflare Pages セキュリティ・キャッシュヘッダー設定
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# ハッシュ付きビルド成果物は長期キャッシュ
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 静的画像・スクリプトのキャッシュ
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

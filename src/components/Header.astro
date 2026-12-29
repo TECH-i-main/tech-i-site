@@ -1,0 +1,147 @@
+---
+const navItems = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#company", label: "Company" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800"
+>
+  <nav
+    aria-label="メインナビゲーション"
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between"
+  >
+    <div class="shrink-0">
+      <a
+        href="#home"
+        class="inline-flex items-center py-1"
+        aria-label="合同会社 TECH-i トップへ戻る"
+      >
+        <img
+          src="/assets/images/logo_main.svg"
+          alt="TECH-i"
+          width="103"
+          height="40"
+          class="h-10 w-auto"
+        />
+      </a>
+    </div>
+
+    <ul class="hidden md:flex items-center gap-8">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="text-gray-300 hover:text-coral-400 transition-colors text-sm font-medium py-2"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="md:hidden inline-flex items-center justify-center min-w-11 min-h-11 rounded-lg text-white hover:bg-gray-800/80 transition-colors"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="mobile-nav-panel"
+    >
+      <svg
+        data-icon-open
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+      <svg
+        data-icon-close
+        class="w-6 h-6 hidden"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-nav-panel"
+    class="md:hidden border-t border-gray-800 bg-black/95 backdrop-blur-md"
+    hidden
+  >
+    <ul class="px-4 py-3 space-y-1">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              class="flex items-center min-h-11 px-3 rounded-lg text-gray-200 hover:text-coral-400 hover:bg-gray-900 transition-colors text-base font-medium"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const mobilePanel = document.getElementById("mobile-nav-panel");
+  const openIcon = toggleBtn?.querySelector("[data-icon-open]");
+  const closeIcon = toggleBtn?.querySelector("[data-icon-close]");
+
+  const setMenuOpen = (isOpen: boolean) => {
+    if (!toggleBtn || !mobilePanel) return;
+    mobilePanel.hidden = !isOpen;
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    toggleBtn.setAttribute(
+      "aria-label",
+      isOpen ? "メニューを閉じる" : "メニューを開く",
+    );
+    openIcon?.classList.toggle("hidden", isOpen);
+    closeIcon?.classList.toggle("hidden", !isOpen);
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    const isCurrentlyOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isCurrentlyOpen);
+  });
+
+  mobilePanel?.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggleBtn?.getAttribute("aria-expanded") === "true"
+    ) {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

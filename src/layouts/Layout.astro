@@ -2,75 +2,134 @@
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
 }
 
-const { title, description = "合同会社TECH-i。Webシステム開発、ITコンサルティング、HP制作で、貴社のビジネスをテクノロジーで支援します。大企業での開発経験を活かした高品質なサービスを提供。" } =
-  Astro.props;
+const {
+  title,
+  description = "合同会社TECH-i（テックアイ）。Webシステム・アプリ開発、ITコンサルティング・PMO支援、モダンWebサイト制作、業務効率化・DX支援で、貴社のビジネスをテクノロジーで支えます。",
+  ogImage = "/assets/images/og-image.png",
+} = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteUrl = Astro.site ?? new URL("https://tech-i.net");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageURL = new URL(ogImage, siteUrl).toString();
+
+// 実在する公開情報のみで構成する構造化データ（Organization + WebSite）
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tech-i.net/#organization",
+      name: "合同会社 TECH-i",
+      alternateName: ["TECH-i", "TECH-i LLC.", "テックアイ"],
+      url: "https://tech-i.net/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://tech-i.net/assets/images/android-chrome-512x512.png",
+        width: 512,
+        height: 512,
+      },
+      image: "https://tech-i.net/assets/images/og-image.png",
+      description:
+        "テクノロジーを、貴社の「右腕」に。Webシステム・アプリ開発、ITコンサルティング、モダンWebサイト制作、業務効率化・DX支援を提供する合同会社TECH-i。",
+      foundingDate: "2025-11",
+      founder: {
+        "@type": "Person",
+        name: "竹内 諒多",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "神奈川県",
+        addressLocality: "横浜市",
+        addressCountry: "JP",
+      },
+      email: "r.takeuchi@tech-i.net",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "r.takeuchi@tech-i.net",
+        availableLanguage: ["Japanese"],
+      },
+      sameAs: ["https://github.com/TECH-i-main"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tech-i.net/#website",
+      url: "https://tech-i.net/",
+      name: "合同会社 TECH-i",
+      inLanguage: "ja",
+      publisher: {
+        "@id": "https://tech-i.net/#organization",
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="TECH-i, 合同会社TECH-i, Webシステム開発, ITコンサルティング, Web制作, DX支援, 大阪"
-    />
     <meta name="author" content="合同会社 TECH-i" />
-    <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content={description}
-    />
-    <meta property="og:image" content={new URL("/assets/images/og-image.svg", Astro.site).toString()} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonicalURL} />
     <title>{title}</title>
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="合同会社 TECH-i" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="合同会社 TECH-i｜テクノロジーを、貴社の「右腕」に。"
+    />
+
+    <!-- X (Twitter) Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Icons / Web App Manifest -->
+    <link rel="icon" href="/assets/images/favicon.ico" sizes="32x32" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="/assets/images/favicon.svg?v=1"
+      href="/assets/images/favicon.svg"
     />
-    <link rel="shortcut icon" href="/assets/images/favicon.svg?v=1" />
     <link
       rel="apple-touch-icon"
-      href="/assets/images/apple-touch-icon.png?v=1"
+      sizes="180x180"
+      href="/assets/images/apple-touch-icon.png"
     />
     <link rel="manifest" href="/manifest.json" />
 
+    <!-- Fonts (使用ウェイトのみ読み込み) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Schema.org LocalBusiness -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "合同会社 TECH-i",
-        "url": "https://tech-i.net",
-        "logo": "https://tech-i.net/assets/images/logo_main.svg",
-        "image": "https://tech-i.net/assets/images/icon.svg",
-        "description": "テクノロジーを、貴社の「右腕」に。Webシステム・アプリ開発、ITコンサルティング、モダンWeb制作、DX支援",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "大阪府"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "Sales",
-          "email": "r.takeuchi@tech-i.net"
-        }
-      }
-    </script>
+    <!-- Schema.org JSON-LD -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+    />
+
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -88,16 +147,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       gtag("config", "G-096VWJJK4H");
     </script>
   </head>
-  <body class="bg-black text-white font-sans overflow-x-hidden">
-    <!-- tsParticles Container -->
-    <div id="particles-container" class="fixed inset-0 z-0 pointer-events-none">
+  <body class="bg-black text-white font-sans overflow-x-clip">
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <!-- tsParticles 背景コンテナ -->
+    <div
+      id="particles-container"
+      class="fixed inset-0 z-0 pointer-events-none"
+      aria-hidden="true"
+    >
     </div>
 
     <slot />
-    <script
-      src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"
-      defer
-      is:inline></script>
     <script src="/assets/js/particles.js" defer is:inline></script>
   </body>
 </html>
