@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 
 export default function ContactForm() {
   const [activeTab, setActiveTab] = useState<"business" | "meetup">("business");
@@ -11,7 +11,7 @@ export default function ContactForm() {
   // Web3Formsのアクセスキー
   const WEB3FORMS_ACCESS_KEY = "b7546ad7-6951-4c2f-ad5b-208f5bd03bc9";
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus("idle");

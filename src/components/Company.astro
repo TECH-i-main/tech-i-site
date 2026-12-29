@@ -1,10 +1,10 @@
 ---
-import FadeIn from "./FadeIn";
+import FadeIn from "./FadeIn.astro";
 ---
 
 <section id="company" class="relative py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-4xl mx-auto">
-    <FadeIn client:visible className="text-center mb-16">
+    <FadeIn class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
         会社概要<span class="text-coral-500">.</span>
       </h2>
@@ -13,7 +13,7 @@ import FadeIn from "./FadeIn";
       </p>
     </FadeIn>
 
-    <FadeIn client:visible delay={0.2} direction="up">
+    <FadeIn delay={0.2} direction="up">
       <div
         class="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden backdrop-blur-sm"
       >
@@ -91,10 +91,9 @@ import FadeIn from "./FadeIn";
     </FadeIn>
 
     <FadeIn
-      client:visible
       delay={0.4}
       direction="up"
-      className="mt-12 text-center"
+      class="mt-12 text-center"
     >
       <a
         href="#contact"

@@ -1,10 +1,10 @@
 ---
-import FadeIn from "./FadeIn";
+import FadeIn from "./FadeIn.astro";
 ---
 
 <section id="services" class="relative py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-6xl mx-auto">
-    <FadeIn client:visible className="text-center mb-16">
+    <FadeIn class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
         提供サービス<span class="text-coral-500">.</span>
       </h2>
@@ -18,7 +18,7 @@ import FadeIn from "./FadeIn";
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <!-- Service 1: Web Systems -->
-      <FadeIn client:visible delay={0.1} direction="up" className="h-full">
+      <FadeIn delay={0.1} direction="up" class="h-full">
         <div
           class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
         >
@@ -81,7 +81,7 @@ import FadeIn from "./FadeIn";
       </FadeIn>
 
       <!-- Service 2: IT Consulting & PMO -->
-      <FadeIn client:visible delay={0.2} direction="up" className="h-full">
+      <FadeIn delay={0.2} direction="up" class="h-full">
         <div
           class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
         >
@@ -142,7 +142,7 @@ import FadeIn from "./FadeIn";
       </FadeIn>
 
       <!-- Service 3: Modern Web Sites -->
-      <FadeIn client:visible delay={0.3} direction="up" className="h-full">
+      <FadeIn delay={0.3} direction="up" class="h-full">
         <div
           class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
         >
@@ -204,7 +204,7 @@ import FadeIn from "./FadeIn";
       </FadeIn>
 
       <!-- Service 4: Automation & DX -->
-      <FadeIn client:visible delay={0.4} direction="up" className="h-full">
+      <FadeIn delay={0.4} direction="up" class="h-full">
         <div
           class="group relative bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-coral-500/50 transition-all duration-300 overflow-hidden flex flex-col h-full"
         >

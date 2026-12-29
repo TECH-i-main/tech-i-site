@@ -1,7 +1,7 @@
 ---
 // Contact.astro
 import ContactForm from "./ContactForm";
-import FadeIn from "./FadeIn";
+import FadeIn from "./FadeIn.astro";
 ---
 
 <section
@@ -23,7 +23,7 @@ import FadeIn from "./FadeIn";
   </div>
 
   <div class="relative z-10 max-w-5xl mx-auto">
-    <FadeIn client:visible className="text-center mb-12">
+    <FadeIn class="text-center mb-12">
       <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
         コンタクト<span class="text-coral-500">.</span>
       </h2>
@@ -37,20 +37,18 @@ import FadeIn from "./FadeIn";
 
     <!-- React Contact Form (Client Side) -->
     <FadeIn
-      client:visible
       delay={0.2}
       direction="up"
-      className="max-w-3xl mx-auto"
+      class="max-w-3xl mx-auto"
     >
       <ContactForm client:load />
     </FadeIn>
 
     <!-- Direct Email Fallback -->
     <FadeIn
-      client:visible
       delay={0.4}
       direction="up"
-      className="mt-16 text-center"
+      class="mt-16 text-center"
     >
       <p class="text-sm text-gray-500 mb-2">
         フォームが利用できない場合・直接のメールはこちら：

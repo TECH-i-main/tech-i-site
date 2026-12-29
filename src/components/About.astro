@@ -1,10 +1,10 @@
 ---
-import FadeIn from "./FadeIn";
+import FadeIn from "./FadeIn.astro";
 ---
 
 <section id="about" class="relative py-24 px-4 sm:px-6 lg:px-8">
   <div class="max-w-6xl mx-auto">
-    <FadeIn client:visible className="text-center mb-16">
+    <FadeIn class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-black font-plus-jakarta mb-4">
         代表プロフィール<span class="text-coral-500">.</span>
       </h2>
@@ -19,7 +19,7 @@ import FadeIn from "./FadeIn";
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       <!-- Left: Profile & Message -->
       <div class="lg:col-span-7 space-y-8">
-        <FadeIn client:visible delay={0.2} direction="left">
+        <FadeIn delay={0.2} direction="left">
           <div
             class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-colors"
           >
@@ -100,7 +100,7 @@ import FadeIn from "./FadeIn";
 
       <!-- Right: Tech Stack -->
       <div class="lg:col-span-5">
-        <FadeIn client:visible delay={0.3} direction="right">
+        <FadeIn delay={0.3} direction="right">
           <h3 class="text-xl font-bold mb-6 flex items-center">
             <svg
               class="w-5 h-5 mr-2 text-coral-500"
@@ -134,7 +134,7 @@ import FadeIn from "./FadeIn";
                 { name: "Oracle / SQL", icon: "oracle/oracle-original.svg" },
                 { name: "Git / CI/CD", icon: "git/git-original.svg" },
               ].map((skill, index) => (
-                <FadeIn client:visible delay={0.4 + index * 0.1} direction="up">
+                <FadeIn delay={0.4 + index * 0.06} direction="up">
                   <div class="flex items-center space-x-3 bg-gray-900/80 p-3 rounded-xl border border-gray-800 hover:border-coral-500/50 hover:bg-gray-800 transition-all duration-300">
                     <img
                       src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${skill.icon}`}
@@ -152,10 +152,9 @@ import FadeIn from "./FadeIn";
           </div>
 
           <FadeIn
-            client:visible
-            delay={0.8}
+            delay={0.6}
             direction="up"
-            className="mt-8 p-5 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl"
+            class="mt-8 p-5 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl"
           >
             <h4 class="text-sm font-semibold text-white mb-2">得意領域</h4>
             <p class="text-sm text-gray-400 leading-relaxed">

@@ -1,487 +1,239 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /*
-  TECH-i サイト用カスタム CSS
-  - Tailwind CSS を補完する形で軽量なユーティリティとアニメーションを定義しています。
+  TECH-i サイト用グローバルスタイル（Tailwind CSS v4）
+  - ブランドカラー（coral）およびタイポグラフィ・アクセシビリティ・軽量アニメーションを定義
 */
 
-/* ルート変数: 色の主要定義 */
-:root {
-  --primary-coral: #ff7f50;
-  --primary-coral-light: #ffa07a;
-  --primary-coral-dark: #e25822;
-}
+@theme {
+  --color-coral-50: #fff5f2;
+  --color-coral-100: #ffe6dd;
+  --color-coral-200: #ffc9b5;
+  --color-coral-300: #ffa687;
+  --color-coral-400: #ff7f50;
+  --color-coral-500: #f95f26;
+  --color-coral-600: #e14410;
+  --color-coral-700: #bc330a;
+  --color-coral-800: #952b0d;
+  --color-coral-900: #78270f;
+  --color-coral-950: #401103;
 
-/* Font Setup */
-html {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue",
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo,
     sans-serif;
-  scroll-behavior: smooth;
+  --font-plus-jakarta:
+    "Plus Jakarta Sans", "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "BIZ UDPGothic", Meiryo, sans-serif;
 }
 
-body {
-  font-family:
-    "Inter",
-    "Plus Jakarta Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Helvetica Neue",
-    "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans",
-    "BIZ UDPGothic",
-    Meiryo,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #000000;
+    color: #ffffff;
+  }
 
-  /* 日本語の最適な改行位置の設定 (Modern Japanese Typography) */
-  word-break: keep-all; /* フォールバック: 単語の途中で改行しない */
-  word-break: auto-phrase; /* 自動的に文節の美しい位置で改行する（最新ブラウザ対応） */
-  line-break: strict;
-  overflow-wrap: anywhere;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-  /* プロフェッショナル感を醸し出す文字間隔（自動字詰めとゆったりした字送り） */
-  font-feature-settings: "palt" 1;
-  letter-spacing: 0.05em;
-}
+  body {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-break: strict;
+    overflow-wrap: anywhere;
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0.03em;
+  }
 
-/* 見出しの改行バランスを自動で美しく整える */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-wrap: balance;
-  letter-spacing: 0.08em;
-  font-feature-settings: "palt" 1;
-}
+  /* 文節改行は対応ブラウザのみ適用し、非対応ブラウザでの文字あふれを防止 */
+  @supports (word-break: auto-phrase) {
+    p,
+    li,
+    dd {
+      word-break: auto-phrase;
+    }
+  }
 
-/* 段落の最後の行が単語1つで孤立しないように整え、行間をゆったりと取る */
-p,
-li,
-dd {
-  text-wrap: pretty;
-  line-height: 1.8;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+    letter-spacing: 0.04em;
+    font-feature-settings: "palt" 1;
+  }
 
-.font-inter {
-  font-family: "Inter", sans-serif;
-}
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+    line-height: 1.8;
+  }
 
-.font-plus-jakarta {
-  font-family: "Plus Jakarta Sans", sans-serif;
-}
+  /* 固定ヘッダーでアンカー先見出しが隠れないよう余白を確保 */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 
-/* Responsive Display Fixes - Override Tailwind's .hidden class */
-@media (min-width: 640px) {
-  .hidden.sm\:inline-block,
-  .hidden[class*="sm:inline-block"] {
-    display: inline-block !important;
+  /* キーボード操作時のみ明確なフォーカスリングを表示 */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-coral-400);
+    outline-offset: 3px;
+  }
+
+  /* スクロールバー（ダークテーマ向け） */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
   }
 }
 
-@media (min-width: 768px) {
-  .hidden.md\:flex,
-  .hidden[class*="md:flex"] {
-    display: flex !important;
-  }
+/* スキップリンク（キーボード操作時のみ表示） */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-coral-700);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
-/*
-  スムーススクロール / ベース設定
-  Lenis を使用するため、ブラウザの標準 scroll-behavior は補助的に指定しています。
-*/
-html {
-  scroll-behavior: smooth;
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
 }
 
-/* ページ全体の背景色と文字色を暗めに固定（ダークテーマ） */
-body {
-  background-color: #000;
-  color: #fff;
-}
-
-/* Animations */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* フェードイン汎用クラス
-   - 要素に .animate-fade-in を付けると遅延なしでフェードインします。
-   - 遅延を付けたい場合は .animation-delay-200 / 400 / 600 を併用してください。 */
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-blob {
-  /* 背景装飾用のゆっくりした揺れアニメーション */
-  animation: blob 7s infinite;
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-}
-
-.animation-delay-600 {
-  animation-delay: 0.6s;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-/* Tailwind Custom Animations */
-.animate-bounce {
-  /* スクロールを促すインジケーター用バウンス */
-  animation: bounce 1s infinite;
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Hover Effects */
-.hover-scale {
-  transition: transform 0.3s ease;
-}
-
-.hover-scale:hover {
-  transform: scale(1.05);
-}
-
-/* スクロール時に段階的に表示する */
-.scroll-fade {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
-}
-
-.scroll-fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ヒーローセクション専用の背景調整 */
+/* ヒーローセクション背景 */
 #home {
   background: linear-gradient(
     135deg,
-    rgba(26, 26, 26, 0.5) 0%,
-    rgba(45, 0, 0, 0.5) 50%,
-    rgba(26, 26, 26, 0.5) 100%
+    rgba(20, 20, 20, 0.65) 0%,
+    rgba(45, 8, 2, 0.55) 50%,
+    rgba(16, 16, 16, 0.65) 100%
   );
   position: relative;
-}
-
-/* ヒーローセクション内のテキストにカーニングを適用 */
-#home h1,
-#home p,
-#home a {
-  letter-spacing: -0.02em;
 }
 
 #home::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="rgba(0,0,0,.5)"/><rect width="100%" height="100%" fill="url(%23grid)" /></svg>');
-  opacity: 0.1;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
   pointer-events: none;
 }
 
-/* Text Gradients */
-.text-gradient {
-  background: linear-gradient(135deg, #ff7f50 0%, #ffa07a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glass Morphism */
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Service Cards Animation */
-.service-card {
-  transition: all 0.3s ease;
-  transform: translateY(0);
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  border-color: rgb(255, 127, 80);
-}
-
-/* Button Styles */
-button,
-a.btn {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-button:hover,
-a.btn:hover {
-  transform: translateY(-2px);
-}
-
-/* Smooth Scroll with CSS */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
+/* モーション許可環境のみアニメーションを有効化（縮減設定時は静的表示を維持） */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  h2 {
-    font-size: 2rem;
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(24px, -36px) scale(1.06);
+    }
+    66% {
+      transform: translate(-18px, 16px) scale(0.94);
+    }
   }
 
-  .container {
-    padding: 0 1rem;
-  }
-}
-
-/* Dark Mode Defaults */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #000;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #444;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #666;
-}
-
-/* Link Transitions */
-a {
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--primary-coral-light);
-}
-
-/* Focus Styles (Accessibility) */
-button:focus,
-a:focus {
-  outline: 2px solid var(--primary-coral);
-  outline-offset: 2px;
-}
-
-/* Intersection Observer Animation */
-.section-animate {
-  opacity: 0;
-  transform: translateY(60px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 0.8s ease-out;
-}
-
-.section-animate.animate-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Code Block Styling */
-code {
-  background: rgba(255, 0, 0, 0.05);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: "Courier New", monospace;
-}
-
-pre {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 1rem;
-  overflow-x: auto;
-}
-
-/* Print Styles */
-@media print {
-  body {
-    background: white;
-    color: black;
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out both;
   }
 
-  a {
-    text-decoration: underline;
+  .animate-blob {
+    animation: blob 9s ease-in-out infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* FadeIn.astro 向けスクロールリビール */
+  [data-fade-in][data-reveal="pending"] {
+    opacity: 0;
+  }
+
+  [data-fade-in][data-reveal="pending"][data-direction="up"] {
+    transform: translate3d(0, 24px, 0);
+  }
+
+  [data-fade-in][data-reveal="pending"][data-direction="down"] {
+    transform: translate3d(0, -24px, 0);
+  }
+
+  [data-fade-in][data-reveal="pending"][data-direction="left"] {
+    transform: translate3d(24px, 0, 0);
+  }
+
+  [data-fade-in][data-reveal="pending"][data-direction="right"] {
+    transform: translate3d(-24px, 0, 0);
+  }
+
+  [data-fade-in][data-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity var(--fade-duration, 0.6s) ease-out var(--fade-delay, 0s),
+      transform var(--fade-duration, 0.6s) ease-out var(--fade-delay, 0s);
   }
 }
 
-/* Loading Skeleton */
-.skeleton {
-  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* Utility Classes */
-.text-coral-accent {
-  color: var(--primary-coral-light);
-}
-
-.border-coral-accent {
-  border-color: var(--primary-coral-light);
-}
-
-.bg-coral-accent-light {
-  background-color: rgba(255, 127, 80, 0.1);
-}
-
-/* Container Max Widths */
-.container {
-  max-width: 1280px;
-}
-
-/* Grid Responsive */
-@media (max-width: 1024px) {
-  .grid-cols-3 {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  }
-}
-
-/* Transition Utilities */
-.transition-all {
-  transition: all 0.3s ease;
-}
-
-.duration-300 {
-  transition-duration: 300ms;
-}
-
-.duration-500 {
-  transition-duration: 500ms;
-}
-
-/* Shadow Utilities */
-.shadow-coral-500\/50 {
-  box-shadow: 0 0 20px rgba(255, 127, 80, 0.5);
-}
-
-/* Gradient Text */
-.gradient-text {
-  background: linear-gradient(135deg, #ff7f50 0%, #ffa07a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-shift 3s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0%,
-  100% {
-    filter: hue-rotate(0deg);
-  }
-  50% {
-    filter: hue-rotate(10deg);
-  }
-}
-
-/* Responsive Typography */
-@media (max-width: 640px) {
-  .text-5xl {
-    font-size: 2.5rem;
-    line-height: 2.8rem;
-  }
-
-  .text-3xl {
-    font-size: 1.875rem;
-  }
-}
-
-/* Accessibility: Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* High Contrast Mode */
+/* ハイコントラストモード配慮 */
 @media (prefers-contrast: more) {
   body {
-    color: #fff;
+    color: #ffffff;
   }
 
   a {
@@ -489,54 +241,14 @@ pre {
   }
 }
 
-/* Dark Theme Enhancements */
-html {
-  color-scheme: dark;
-}
-
-/* Z-index Management */
-.z-nav {
-  z-index: 50;
-}
-
-.z-modal {
-  z-index: 100;
-}
-
-.z-tooltip {
-  z-index: 75;
-}
-
-/* Mobile Menu Visibility Control */
-.hidden {
-  display: none !important;
-}
-
-.hidden.show {
-  display: block !important;
-}
-
-#mobile-menu {
-  display: none;
-  transition: all 0.3s ease-in-out;
-}
-
-#mobile-menu:not(.hidden) {
-  display: block;
-}
-
-#mobile-menu.show {
-  display: block;
-  animation: slideDown 0.3s ease-out;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+/* 印刷用スタイル */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  a {
+    text-decoration: underline;
   }
 }
